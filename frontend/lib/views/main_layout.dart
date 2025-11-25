@@ -7,6 +7,7 @@ import 'package:auto_gpt_flutter_client/views/side_bar/side_bar_view.dart';
 import 'package:auto_gpt_flutter_client/views/skill_tree/skill_tree_view.dart';
 import 'package:auto_gpt_flutter_client/views/task/task_view.dart';
 import 'package:auto_gpt_flutter_client/views/chat/chat_view.dart';
+import 'package:auto_gpt_flutter_client/views/mineflayer_bot_manager/mineflayer_bot_manager_view.dart';
 import 'package:auto_gpt_flutter_client/views/task_queue/task_queue_view.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:provider/provider.dart';
@@ -84,6 +85,13 @@ class MainLayout extends StatelessWidget {
                             child: ChatView(viewModel: chatViewModel)),
                       ],
                     );
+                  } else if (value == 'MineflayerBotManagerView') {
+                    // TODO: Handle this state reset better
+                    skillTreeViewModel.resetState();
+                    // Render the MineflayerBotManagerView taking up the entire remaining width
+                    return SizedBox(
+                        width: remainingWidth,
+                        child: MineflayerBotManagerView());
                   } else {
                     if (skillTreeViewModel.selectedNode != null) {
                       // If TaskQueueView should be displayed

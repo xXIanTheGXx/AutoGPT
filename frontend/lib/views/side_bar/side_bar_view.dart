@@ -66,6 +66,15 @@ class SideBarView extends StatelessWidget {
                         onPressed: () =>
                             selectedViewNotifier.value = 'SettingsView',
                       ),
+                      IconButton(
+                        splashRadius: 0.1,
+                        color: selectedView == 'MineflayerBotManagerView'
+                            ? Colors.blue
+                            : Colors.black,
+                        icon: const Icon(Icons.smart_toy),
+                        onPressed: () =>
+                            selectedViewNotifier.value = 'MineflayerBotManagerView',
+                      ),
                     ],
                   ),
                   const Spacer(),
